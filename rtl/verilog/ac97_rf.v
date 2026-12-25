@@ -225,7 +225,7 @@ always @(posedge clk or negedge rst)
 always @(posedge clk or negedge rst)
 	if(!rst)			ints_r <= #1 1'b0;
 	else
-	if(rf_re & (adr[2:0]==3'h6))	ints_r <= #1 1'b0;
+	if(rf_re & (adr[2:0]==3'h6))	ints_r <= #1 {crac_wr_done, crac_rd_done};	// keep a done pulse that comes with the read
 	else
 	   begin
 		if(crac_rd_done)	ints_r[0] <= #1 1'b1;
